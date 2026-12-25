@@ -1,50 +1,821 @@
-<!doctype html>
-<html lang=en>
-
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset=UTF-8 />
-    <meta name=description content="Free coming soon template">
-    <meta name=author content="Pawel Zuchowski">
-    <meta name=viewport content="width=device-width,initial-scale=1" />
-    <meta http-equiv=X-UA-Compatible content="ie=edge" />
-    <link rel=stylesheet href=https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css
-        integrity=sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO crossorigin=anonymous>
-    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel=stylesheet>
-    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;700&display=swap" rel=stylesheet>
-    <link rel=stylesheet href="https://fonts.googleapis.com/css?family=Roboto&display=swap">
-    <script src=https://kit.fontawesome.com/3c09bcb51a.js></script>
-    <title>Comming Soon</title>
-    <link href="styles/main.css" rel="stylesheet">
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Kanouche · Software Engineer at Google</title>
 
-<body>
-    <div class=container>
-        <div class=row>
-            <div class="left-wrap col-12 col-md-5">
-                <div class=left>
-                    <p><span class=days></span><span class=small> days</span></p>
-                    <p><span class=hours></span><span class=small> hours</span></p>
-                    <p>&nbsp;&nbsp;<span class=minutes></span><span class=small> minutes</span></p>
-                    <p>&nbsp;&nbsp;<span class=seconds></span><span class=small> seconds</span></p>
+    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="scripts/tailwind.config.js"></script>
+
+    <!-- Custom Swiss Editorial Surface & Interactive Styling -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="font-sans antialiased selection:bg-forest selection:text-white">
+
+    <!-- FLOATING GLASS NAVIGATION BAR -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 pointer-events-none">
+        <div class="max-w-4xl mx-auto pointer-events-auto">
+            <nav aria-label="Primary Navigation" class="flex items-center justify-between px-3 sm:px-4 py-2 rounded-full bg-white/85 dark:bg-slatecard/85 backdrop-blur-xl hairline shadow-sm">
+                <!-- Monogram -->
+                <a href="#top" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full group focus:outline-none">
+                    <span class="w-8 h-8 rounded-full bg-ink dark:bg-offwhite text-paper dark:text-obsidian font-serif italic text-lg flex items-center justify-center group-hover:bg-forest dark:group-hover:bg-emerald-400 transition-colors">
+                        IK
+                    </span>
+                    <span class="hidden md:inline font-semibold text-xs tracking-tight text-ink dark:text-offwhite">
+                        Ibrahim Kanouche
+                    </span>
+                </a>
+
+                <!-- Scroll Spy Section Links -->
+                <div class="flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-xs font-medium text-stone dark:text-slatemuted overflow-x-auto">
+                    <a href="#google" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-full hover:text-ink dark:hover:text-offwhite transition-colors whitespace-nowrap">Google</a>
+                    <a href="#ventures" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-full hover:text-ink dark:hover:text-offwhite transition-colors whitespace-nowrap">Ventures</a>
+                    <a href="#education" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-full hover:text-ink dark:hover:text-offwhite transition-colors whitespace-nowrap">Education</a>
+                    <a href="#beyond" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-full hover:text-ink dark:hover:text-offwhite transition-colors whitespace-nowrap">Beyond Code</a>
+                    <a href="#contact" class="nav-pill px-2.5 sm:px-3 py-1.5 rounded-full hover:text-ink dark:hover:text-offwhite transition-colors whitespace-nowrap">Contact</a>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-full text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0">
+                    <!-- Sun icon for dark mode -->
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon icon for light mode -->
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="pt-28 sm:pt-36">
+        <!-- =========================================================
+             1. HERO SECTION
+             ========================================================= -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Live Status Pill strictly Ottawa, Canada -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slatecard hairline text-xs font-mono text-stone dark:text-slatemuted shadow-xs">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400"></span>
+                        </span>
+                        <span class="text-ink dark:text-offwhite font-medium">Ottawa, Canada</span>
+                        <span>·</span>
+                        <span id="liveClock" aria-live="polite">Loading local time</span>
+                    </div>
+
+                    <!-- Display Headline -->
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ink dark:text-offwhite leading-[1.05]">
+                        Ibrahim <span class="font-serif italic font-normal">Kanouche</span>
+                    </h1>
+
+                    <!-- Expressive Subtitle -->
+                    <p class="text-xl sm:text-2xl font-medium text-ink/90 dark:text-offwhite/90 leading-snug max-w-2xl">
+                        Software Engineer at Google building Chrome on iOS and integrating Gemini to shape an <span class="font-serif italic text-2xl sm:text-3xl text-forest dark:text-emerald-400">AI first</span> browser.
+                    </p>
+
+                    <!-- Concise Bio -->
+                    <p class="text-base text-stone dark:text-slatemuted leading-relaxed max-w-xl">
+                        Over six years at Google, my work has progressed from designing resilient architectures on Google Cloud and scaling Android platform build systems to crafting native iOS browser experiences powered by Gemini.
+                    </p>
+
+                    <!-- Primary Actions -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                        <a href="#google" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink dark:bg-offwhite text-paper dark:text-obsidian text-sm font-semibold hover:bg-forest dark:hover:bg-emerald-400 transition-colors">
+                            Explore Google Work
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                            </svg>
+                        </a>
+                        <button id="heroCopyEmailBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-slatecard text-ink dark:text-offwhite hairline text-sm font-semibold hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                            <svg class="w-4 h-4 text-forest dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial 4:5 Portrait Frame -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Subtle Editorial Paper Offset -->
+                        <div class="absolute -inset-3 rounded-3xl bg-cream dark:bg-white/[0.03] hairline -z-10 translate-x-2 translate-y-2"></div>
+
+                        <div class="portrait-wrap relative rounded-2xl overflow-hidden bg-cream dark:bg-slatecard hairline shadow-xl">
+                            <img
+                                src="img/Kanouche_headshot.jpeg"
+                                alt="Portrait of Ibrahim Kanouche"
+                                style="aspect-ratio: 4/5; object-fit: cover; object-position: center 15%;"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/F3EFE9/17171A?text=Ibrahim+Kanouche';"
+                                class="w-full block"
+                            >
+
+                            <!-- Overlapping Floating Glass Role Badge with Official Chrome Icon -->
+                            <div class="absolute bottom-3.5 left-3.5 right-3.5 px-4 py-3 rounded-xl bg-white/90 dark:bg-obsidian/90 backdrop-blur-md hairline shadow-md flex items-center gap-3">
+                                <svg class="w-7 h-7 shrink-0" viewBox="0 0 48 48" aria-label="Google Chrome Icon">
+                                    <circle cx="24" cy="24" r="21" fill="#4285F4"/>
+                                    <path fill="#EA4335" d="M24 3C15.9 3 8.9 7.6 5.4 14.3L14.8 30.6C13.6 28.7 13 26.4 13 24C13 17.9 17.9 13 24 13H43.1C40.1 7.1 32.7 3 24 3Z"/>
+                                    <path fill="#34A853" d="M5.4 14.3C3.9 17.2 3 20.5 3 24C3 34.8 11.1 43.7 21.6 44.9L31.1 28.5C29.3 31.2 26.8 33.4 23.5 34.4C17.9 36.1 12.1 32.8 10.6 27.3L5.4 14.3Z"/>
+                                    <path fill="#FBBC05" d="M24 13C30.1 13 35 17.9 35 24C35 26 34.4 27.9 33.5 29.5L21.6 44.9C22.4 45 23.2 45 24 45C35.6 45 45 35.6 45 24C45 20 43.9 16.2 42 13H24Z"/>
+                                    <circle cx="24" cy="24" r="10.5" fill="#FFFFFF"/>
+                                    <circle cx="24" cy="24" r="8.2" fill="#4285F4"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-ink dark:text-offwhite truncate">
+                                        Google · Chrome on iOS &amp; Gemini
+                                    </p>
+                                    <p class="font-mono text-[11px] text-stone dark:text-slatemuted truncate">
+                                        Ottawa, Canada
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-12 col-md-7 right">
-                <div class=mainInfo>
-                    <h1>COMING SOON</h1>
-                    <p id ="slogan" class=slogan> Would you want to get notify when we launch? Subscribe!</p>
-                    <form class=form-subscribe action=#> <input type=email class=form placeholder="Your email address"
-                            required> <button onclick="subscribe()">Subscribe</button> </form>
+        </section>
+
+        <!-- =========================================================
+             2. ENGINEERING AT GOOGLE (2020 to Present)
+             ========================================================= -->
+        <section id="google" class="py-20 sm:py-28 hairline-t">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-forest dark:text-emerald-400 mb-2">
+                            2020 to Present
+                        </p>
+                        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-offwhite">
+                            Engineering at <span class="font-serif italic font-normal">Google</span>
+                        </h2>
+                    </div>
+                    <p class="text-sm text-stone dark:text-slatemuted max-w-md leading-relaxed">
+                        Building across consumer mobile software, platform build infrastructure, and enterprise cloud architecture.
+                    </p>
                 </div>
-                <ul class=icon-list>
-                    <li class=icon><a class=linkedin href="https://linkedin.com/in/kanouche"></a></li>
-                    <li class=icon><a class=github href="https://github.com/kanouche"></a></li>
-                </ul>
+
+                <!-- Interactive 2-Column Role Switcher -->
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left Selector Rail -->
+                    <div id="googleRoleList" class="lg:col-span-5 space-y-3" role="tablist" aria-label="Google engineering roles">
+                        <!-- Role 1: Chrome on iOS & Gemini Integration -->
+                        <button type="button" role="tab" aria-selected="true" data-role="chrome" class="google-tab w-full text-left p-5 rounded-2xl editorial-card flex items-center gap-4 ring-2 ring-forest/50 dark:ring-emerald-400/50 shadow-sm focus:outline-none">
+                            <div class="w-12 h-12 rounded-xl bg-cream dark:bg-obsidian hairline flex items-center justify-center shrink-0">
+                                <!-- Multi-color Google Chrome SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="21" fill="#4285F4"/>
+                                    <path fill="#EA4335" d="M24 3C15.9 3 8.9 7.6 5.4 14.3L14.8 30.6C13.6 28.7 13 26.4 13 24C13 17.9 17.9 13 24 13H43.1C40.1 7.1 32.7 3 24 3Z"/>
+                                    <path fill="#34A853" d="M5.4 14.3C3.9 17.2 3 20.5 3 24C3 34.8 11.1 43.7 21.6 44.9L31.1 28.5C29.3 31.2 26.8 33.4 23.5 34.4C17.9 36.1 12.1 32.8 10.6 27.3L5.4 14.3Z"/>
+                                    <path fill="#FBBC05" d="M24 13C30.1 13 35 17.9 35 24C35 26 34.4 27.9 33.5 29.5L21.6 44.9C22.4 45 23.2 45 24 45C35.6 45 45 35.6 45 24C45 20 43.9 16.2 42 13H24Z"/>
+                                    <circle cx="24" cy="24" r="10.5" fill="#FFFFFF"/>
+                                    <circle cx="24" cy="24" r="8.2" fill="#4285F4"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-mono text-[11px] text-forest dark:text-emerald-400">2024 to Present</p>
+                                <h3 class="text-sm sm:text-base font-bold text-ink dark:text-offwhite truncate">Chrome on iOS &amp; Gemini Integration</h3>
+                                <p class="text-xs text-stone dark:text-slatemuted truncate">AI first mobile browser architecture</p>
+                            </div>
+                        </button>
+
+                        <!-- Role 2: Android Build Systems -->
+                        <button type="button" role="tab" aria-selected="false" data-role="android" class="google-tab w-full text-left p-5 rounded-2xl editorial-card flex items-center gap-4 opacity-75 hover:opacity-100 focus:outline-none">
+                            <div class="w-12 h-12 rounded-xl bg-cream dark:bg-obsidian hairline flex items-center justify-center shrink-0">
+                                <!-- Official Android Green Robot Head SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path fill="#3DDC84" d="M33.7 19.3l3.1-5.4c.3-.5.1-1.1-.4-1.4-.5-.3-1.1-.1-1.4.4l-3.2 5.5C29.4 17.4 26.8 16.8 24 16.8s-5.4.6-7.8 1.6L13 12.9c-.3-.5-.9-.7-1.4-.4-.5.3-.7.9-.4 1.4l3.1 5.4C9.5 21.9 6.2 26.8 6 32.5h36c-.2-5.7-3.5-10.6-8.3-13.2z"/>
+                                    <circle cx="17" cy="26" r="1.9" fill="#FFFFFF"/>
+                                    <circle cx="31" cy="26" r="1.9" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-mono text-[11px] text-stone dark:text-slatemuted">2022 to 2024</p>
+                                <h3 class="text-sm sm:text-base font-bold text-ink dark:text-offwhite truncate">Android Build Systems</h3>
+                                <p class="text-xs text-stone dark:text-slatemuted truncate">Bazel, Soong &amp; compilation velocity</p>
+                            </div>
+                        </button>
+
+                        <!-- Role 3: Google Cloud (GCP) & Cloud Solutions -->
+                        <button type="button" role="tab" aria-selected="false" data-role="gcp" class="google-tab w-full text-left p-5 rounded-2xl editorial-card flex items-center gap-4 opacity-75 hover:opacity-100 focus:outline-none">
+                            <div class="w-12 h-12 rounded-xl bg-cream dark:bg-obsidian hairline flex items-center justify-center shrink-0">
+                                <!-- Multi-color Google Cloud SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path fill="#EA4335" d="M31.6 18.2l4.8-4.8C33.1 10.4 28.8 8.5 24 8.5c-8.2 0-15 5.9-16.4 13.7l6.6 2.5C15.5 19.3 19.4 15.5 24 15.5c2.9 0 5.6 1.1 7.6 2.7z"/>
+                                    <path fill="#4285F4" d="M40.3 22.1c-.7-3.4-2.3-6.4-4.7-8.7l-4.8 4.8c2.1 1.7 3.4 4.3 3.4 7.2v1.1h2.3c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5h-9v6.8h9c6.2 0 11.3-5.1 11.3-11.3 0-4.4-2.5-8.1-6.5-8.9z"/>
+                                    <path fill="#34A853" d="M14.5 42.3h13v-6.8h-13c-1 0-1.9-.2-2.7-.6l-4.9 4.9c2.1 1.6 4.7 2.5 7.6 2.5z"/>
+                                    <path fill="#FBBC05" d="M14.5 20.5C8.3 20.5 3.2 25.6 3.2 31.8c0 3.5 1.6 6.6 4.1 8.6l4.9-4.9c-1.4-.9-2.3-2.4-2.3-4.1 0-2.7 2.2-4.9 4.9-4.9h1.1l-1.4-6z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="font-mono text-[11px] text-stone dark:text-slatemuted">2020 to 2022</p>
+                                <h3 class="text-sm sm:text-base font-bold text-ink dark:text-offwhite truncate">Google Cloud (GCP) &amp; Cloud Solutions</h3>
+                                <p class="text-xs text-stone dark:text-slatemuted truncate">Distributed backend &amp; Kubernetes workloads</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Right Detail Showcase -->
+                    <div class="lg:col-span-7">
+                        <div id="googleDetailCard" role="tabpanel" class="role-fade p-7 sm:p-10 rounded-3xl editorial-card min-h-[360px] flex flex-col justify-between">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <!-- =========================================================
+             3. VENTURES, ADVISORY & EDUCATION
+             ========================================================= -->
+        <section id="ventures" class="py-20 sm:py-28 hairline-t">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Selected Ventures & Advisory -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-widest text-forest dark:text-emerald-400 mb-2">
+                                Independent Leadership
+                            </p>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-offwhite">
+                                Ventures &amp; <span class="font-serif italic font-normal">Advisory</span>
+                            </h2>
+                        </div>
+
+                        <!-- Interactive Expandable Accordion Rows -->
+                        <div class="rounded-3xl editorial-card divide-y divide-black/10 dark:divide-white/10 overflow-hidden">
+                            <!-- Venture 1: Pensivo -->
+                            <div class="venture-item">
+                                <button type="button" data-target="v1" aria-expanded="true" class="venture-trigger w-full text-left px-6 py-5 sm:px-7 flex items-center justify-between gap-4 hover:bg-cream/60 dark:hover:bg-white/[0.03] transition-colors">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2.5">
+                                            <h3 class="text-lg font-bold text-ink dark:text-offwhite">Pensivo</h3>
+                                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cream dark:bg-white/10 text-forest dark:text-emerald-400">Technical Consultant</span>
+                                        </div>
+                                        <p class="text-sm text-stone dark:text-slatemuted mt-1">
+                                            Managing cloud infrastructure and optimizing enterprise learning software.
+                                        </p>
+                                    </div>
+                                    <span class="venture-chevron w-8 h-8 rounded-full hairline flex items-center justify-center text-stone dark:text-slatemuted shrink-0 rotate-180 transition-transform">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <div id="v1" class="px-6 pb-6 sm:px-7 text-sm text-stone dark:text-slatemuted space-y-2">
+                                    <p class="leading-relaxed">
+                                        Leading cloud infrastructure operations and performance engineering across core learning tools including the Event Builder and Quiz Question System Platform.
+                                    </p>
+                                    <div class="pt-2 flex flex-wrap gap-2 font-mono text-[11px]">
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Cloud Operations</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Event Builder</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Quiz Platform</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Venture 2: Perkan Solutions -->
+                            <div class="venture-item">
+                                <button type="button" data-target="v2" aria-expanded="false" class="venture-trigger w-full text-left px-6 py-5 sm:px-7 flex items-center justify-between gap-4 hover:bg-cream/60 dark:hover:bg-white/[0.03] transition-colors">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2.5">
+                                            <h3 class="text-lg font-bold text-ink dark:text-offwhite">Perkan Solutions</h3>
+                                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cream dark:bg-white/10 text-forest dark:text-emerald-400">Founder &amp; Software Architect</span>
+                                        </div>
+                                        <p class="text-sm text-stone dark:text-slatemuted mt-1">
+                                            Software engineering agency delivering custom web, mobile, and AI products.
+                                        </p>
+                                    </div>
+                                    <span class="venture-chevron w-8 h-8 rounded-full hairline flex items-center justify-center text-stone dark:text-slatemuted shrink-0 transition-transform">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <div id="v2" class="hidden px-6 pb-6 sm:px-7 text-sm text-stone dark:text-slatemuted space-y-2">
+                                    <p class="leading-relaxed">
+                                        Led a full stack software agency building tailored mobile apps, web applications, and practical AI integrations with Swift, Node.js, Strapi, and MySQL.
+                                    </p>
+                                    <div class="pt-2 flex flex-wrap gap-2 font-mono text-[11px]">
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Swift</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Node.js</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Strapi &amp; MySQL</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Venture 3: Enterprise Learning SaaS -->
+                            <div class="venture-item">
+                                <button type="button" data-target="v3" aria-expanded="false" class="venture-trigger w-full text-left px-6 py-5 sm:px-7 flex items-center justify-between gap-4 hover:bg-cream/60 dark:hover:bg-white/[0.03] transition-colors">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2.5">
+                                            <h3 class="text-lg font-bold text-ink dark:text-offwhite">Enterprise Learning SaaS</h3>
+                                            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cream dark:bg-white/10 text-forest dark:text-emerald-400">Founder</span>
+                                        </div>
+                                        <p class="text-sm text-stone dark:text-slatemuted mt-1">
+                                            B2B learning management platform serving long term enterprise clients.
+                                        </p>
+                                    </div>
+                                    <span class="venture-chevron w-8 h-8 rounded-full hairline flex items-center justify-center text-stone dark:text-slatemuted shrink-0 transition-transform">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </span>
+                                </button>
+                                <div id="v3" class="hidden px-6 pb-6 sm:px-7 text-sm text-stone dark:text-slatemuted space-y-2">
+                                    <p class="leading-relaxed">
+                                        Architected, launched, and operated a multi tenant B2B learning platform supporting enterprise training workflows, reporting, and reliable uptime over multi year contracts.
+                                    </p>
+                                    <div class="pt-2 flex flex-wrap gap-2 font-mono text-[11px]">
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">B2B SaaS</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">LMS Architecture</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-white/5 hairline">Enterprise Clients</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Education Credential Card -->
+                    <div id="education" class="lg:col-span-5 space-y-6 scroll-mt-28">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-widest text-forest dark:text-emerald-400 mb-2">
+                                Academic Foundation
+                            </p>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-offwhite">
+                                <span class="font-serif italic font-normal">Education</span>
+                            </h2>
+                        </div>
+
+                        <div class="p-7 sm:p-8 rounded-3xl editorial-card space-y-6">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <p id="eduLocation" class="font-mono text-xs text-forest dark:text-emerald-400">
+                                        Ottawa, Canada
+                                    </p>
+                                    <h3 id="eduSchool" class="text-2xl font-bold text-ink dark:text-offwhite mt-1">
+                                        University of Ottawa
+                                    </h3>
+                                </div>
+
+                                <!-- Interactive EN / FR Toggle -->
+                                <div class="inline-flex items-center p-1 rounded-full bg-cream dark:bg-obsidian hairline shrink-0" role="group" aria-label="Switch education card language">
+                                    <button id="eduBtnEn" type="button" class="px-3 py-1 rounded-full font-mono text-xs font-semibold bg-ink text-paper dark:bg-offwhite dark:text-obsidian transition-all">
+                                        EN
+                                    </button>
+                                    <button id="eduBtnFr" type="button" class="px-3 py-1 rounded-full font-mono text-xs font-semibold text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-all">
+                                        FR
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-cream/75 dark:bg-obsidian/70 hairline">
+                                <p id="eduDegreeLine" class="text-sm font-semibold text-ink dark:text-offwhite leading-relaxed">
+                                    BASc in Software Engineering · Co op Program · French Immersion Stream
+                                </p>
+                            </div>
+
+                            <p id="eduBody" class="text-sm text-stone dark:text-slatemuted leading-relaxed">
+                                Honors engineering training combining software architecture, algorithms, and distributed systems with hands on industry Co op placements and bilingual technical coursework in Ottawa, Canada.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. BEYOND THE CODE (Interactive 4-Card Bento Grid)
+             ========================================================= -->
+        <section id="beyond" class="py-20 sm:py-28 hairline-t">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-forest dark:text-emerald-400 mb-2">
+                            Personal Pursuits
+                        </p>
+                        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-offwhite">
+                            Beyond the <span class="font-serif italic font-normal">Code</span>
+                        </h2>
+                    </div>
+                    <p class="text-sm text-stone dark:text-slatemuted max-w-md">
+                        Tactics over the board, tending the backyard cucumber trellis, collecting passport stamps, and weekend football.
+                    </p>
+                </div>
+
+                <!-- 12-Column Responsive Bento Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- CARD A (6 cols): CHALLENGING CHESS PUZZLE (Philidor Smothered Mate in 2) -->
+                    <article class="reveal lg:col-span-6 p-6 sm:p-7 rounded-3xl editorial-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-forest dark:text-emerald-400">
+                                        Chess · Tactical Puzzle
+                                    </p>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-ink dark:text-offwhite mt-0.5">
+                                        Smothered <span class="font-serif italic font-normal">Mate in 2</span>
+                                    </h3>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button id="chessHintBtn" type="button" class="px-3 py-1.5 rounded-full bg-cream dark:bg-obsidian hairline font-mono text-xs text-ink dark:text-offwhite hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                                        Hint
+                                    </button>
+                                    <button id="chessResetBtn" type="button" class="px-3 py-1.5 rounded-full bg-cream dark:bg-obsidian hairline font-mono text-xs text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Progress Pill -->
+                            <div class="mb-4 flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-cream/80 dark:bg-obsidian/80 hairline">
+                                <span id="chessProgressPill" class="font-mono text-xs font-semibold text-forest dark:text-emerald-400">
+                                    White to Move · Mate in 2
+                                </span>
+                                <span class="font-mono text-[11px] text-stone dark:text-slatemuted">
+                                    Philidor Motif
+                                </span>
+                            </div>
+
+                            <!-- Full 8x8 Responsive Chessboard with Coordinates -->
+                            <div class="max-w-[360px] mx-auto">
+                                <div id="chessWrapper" class="rounded-2xl overflow-hidden hairline shadow-sm bg-cream dark:bg-obsidian p-1.5">
+                                    <div id="chessGrid" class="grid grid-cols-8 aspect-square w-full select-none rounded-xl overflow-hidden" aria-label="8 by 8 Chess Puzzle Board">
+                                        <!-- Rendered via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Tactical Feedback -->
+                        <div class="mt-5 pt-4 hairline-t">
+                            <p id="chessFeedback" class="text-xs sm:text-sm font-medium text-ink dark:text-offwhite leading-relaxed">
+                                Select any White piece to inspect its legal moves. Find the forcing sacrifice that seals Black's king in the corner.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- CARD B (6 cols): BACKYARD GARDEN & CUCUMBER TRELLIS -->
+                    <article class="reveal lg:col-span-6 p-6 sm:p-7 rounded-3xl editorial-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-forest dark:text-emerald-400">
+                                        Backyard Veggies &amp; Culinary Herbs
+                                    </p>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-ink dark:text-offwhite mt-0.5">
+                                        The Cucumber <span class="font-serif italic font-normal">Trellis</span>
+                                    </h3>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="gardenStageBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-cream dark:bg-obsidian hairline text-forest dark:text-emerald-400">
+                                        Stage 1 · Spring Planting
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Soil Moisture & Harvest Counter Bar -->
+                            <div class="mb-4 px-3.5 py-2 rounded-xl bg-cream/80 dark:bg-obsidian/80 hairline flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-2.5 flex-1">
+                                    <span class="font-mono text-[11px] text-stone dark:text-slatemuted whitespace-nowrap">Moisture</span>
+                                    <div class="w-full max-w-[120px] h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                                        <div id="moistureBar" class="h-full bg-sky-500 transition-all duration-500" style="width: 28%;"></div>
+                                    </div>
+                                </div>
+                                <div class="font-mono text-xs text-ink dark:text-offwhite">
+                                    Basket: <span id="cucumberCount" class="font-bold text-forest dark:text-emerald-400">0</span> cucumbers
+                                </div>
+                            </div>
+
+                            <!-- Illustrated Cedar Planter, Wooden Lattice Trellis, Herbs & Cucumber Vine SVG -->
+                            <div class="relative rounded-2xl bg-gradient-to-b from-sky-50/70 to-amber-50/40 dark:from-slate-900/80 dark:to-emerald-950/30 hairline p-4 flex items-center justify-center overflow-hidden">
+                                <svg id="gardenSvg" class="w-full max-w-[340px] h-[230px]" viewBox="0 0 340 220" fill="none" aria-label="Interactive backyard cucumber trellis and herb planter">
+                                    <!-- Wooden Lattice Trellis -->
+                                    <g stroke="#A47551" stroke-width="3" stroke-linecap="round" opacity="0.72">
+                                        <line x1="85" y1="22" x2="85" y2="170"/>
+                                        <line x1="142" y1="22" x2="142" y2="170"/>
+                                        <line x1="198" y1="22" x2="198" y2="170"/>
+                                        <line x1="255" y1="22" x2="255" y2="170"/>
+                                        <line x1="70" y1="42" x2="270" y2="42"/>
+                                        <line x1="70" y1="80" x2="270" y2="80"/>
+                                        <line x1="70" y1="118" x2="270" y2="118"/>
+                                        <line x1="70" y1="154" x2="270" y2="154"/>
+                                    </g>
+
+                                    <!-- Animated Water Droplets Layer -->
+                                    <g id="waterDropsGroup" class="opacity-0">
+                                        <path d="M120 20 C120 20 115 28 120 32 C125 28 120 20 120 20 Z" fill="#38BDF8"/>
+                                        <path d="M170 12 C170 12 165 20 170 24 C175 20 170 12 170 12 Z" fill="#0EA5E9"/>
+                                        <path d="M220 22 C220 22 215 30 220 34 C225 30 220 22 220 22 Z" fill="#38BDF8"/>
+                                        <path d="M148 30 C148 30 143 38 148 42 C153 38 148 30 148 30 Z" fill="#0284C7"/>
+                                    </g>
+
+                                    <!-- STAGE 1: Companion Herbs (Basil, Mint, Parsley) & Young Cucumber Seedling -->
+                                    <g id="gStage1" class="garden-stage">
+                                        <!-- Left Basil Sprig -->
+                                        <path d="M85 170 Q82 155 76 148" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+                                        <ellipse cx="73" cy="148" rx="7" ry="4.5" transform="rotate(-20 73 148)" fill="#22C55E"/>
+                                        <ellipse cx="87" cy="153" rx="6.5" ry="4" transform="rotate(22 87 153)" fill="#16A34A"/>
+                                        <!-- Center Cucumber Seedling -->
+                                        <path d="M170 170 Q170 152 170 142" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+                                        <ellipse cx="161" cy="143" rx="8" ry="4.5" transform="rotate(-18 161 143)" fill="#4ADE80"/>
+                                        <ellipse cx="179" cy="143" rx="8" ry="4.5" transform="rotate(18 179 143)" fill="#22C55E"/>
+                                        <!-- Right Mint & Parsley Sprigs -->
+                                        <path d="M248 170 Q253 154 260 147" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+                                        <ellipse cx="262" cy="147" rx="6.5" ry="4" transform="rotate(20 262 147)" fill="#4ADE80"/>
+                                        <ellipse cx="246" cy="153" rx="6.5" ry="4" transform="rotate(-25 246 153)" fill="#16A34A"/>
+                                    </g>
+
+                                    <!-- STAGE 2: Climbing Cucumber Vines & Curling Tendrils -->
+                                    <g id="gStage2" class="garden-stage opacity-0 scale-y-75">
+                                        <!-- Main Climbing Vines -->
+                                        <path d="M170 146 C150 125 135 98 144 65 C150 45 182 40 196 55" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                        <path d="M170 135 C195 118 212 95 202 62" stroke="#16A34A" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                        <!-- Curling Tendrils -->
+                                        <path d="M141 96 C130 92 128 84 135 82" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                                        <path d="M204 88 C216 84 218 76 211 74" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                                        <!-- Broad Cucumber Leaves -->
+                                        <ellipse cx="136" cy="112" rx="12" ry="7.5" transform="rotate(-24 136 112)" fill="#22C55E"/>
+                                        <ellipse cx="204" cy="108" rx="12" ry="7.5" transform="rotate(22 204 108)" fill="#16A34A"/>
+                                        <ellipse cx="146" cy="70" rx="11" ry="7" transform="rotate(-15 146 70)" fill="#22C55E"/>
+                                        <ellipse cx="198" cy="64" rx="11" ry="7" transform="rotate(18 198 64)" fill="#4ADE80"/>
+                                        <!-- Fuller Herb Bed -->
+                                        <ellipse cx="102" cy="158" rx="9" ry="5" transform="rotate(-12 102 158)" fill="#15803D"/>
+                                        <ellipse cx="228" cy="158" rx="9" ry="5" transform="rotate(14 228 158)" fill="#15803D"/>
+                                    </g>
+
+                                    <!-- STAGE 3: Golden Cucumber Blossoms -->
+                                    <g id="gStage3" class="garden-stage opacity-0 scale-75">
+                                        <!-- Blossom 1 -->
+                                        <circle cx="142" cy="84" r="6.5" fill="#FACC15"/>
+                                        <circle cx="142" cy="84" r="2.5" fill="#EA580C"/>
+                                        <!-- Blossom 2 -->
+                                        <circle cx="198" cy="78" r="6.5" fill="#FACC15"/>
+                                        <circle cx="198" cy="78" r="2.5" fill="#EA580C"/>
+                                        <!-- Blossom 3 -->
+                                        <circle cx="168" cy="52" r="6" fill="#FDE047"/>
+                                        <circle cx="168" cy="52" r="2.3" fill="#EA580C"/>
+                                        <!-- Blossom 4 -->
+                                        <circle cx="154" cy="118" r="5.5" fill="#FACC15"/>
+                                        <circle cx="154" cy="118" r="2" fill="#EA580C"/>
+                                    </g>
+
+                                    <!-- STAGE 4: Heavy Dark Green Cucumbers Hanging on the Trellis -->
+                                    <g id="gStage4" class="garden-stage opacity-0 scale-75">
+                                        <!-- Cucumber 1 -->
+                                        <rect x="134" y="86" width="12" height="34" rx="6" fill="#14532D" stroke="#4ADE80" stroke-width="1"/>
+                                        <!-- Cucumber 2 -->
+                                        <rect x="192" y="80" width="12" height="36" rx="6" fill="#166534" stroke="#4ADE80" stroke-width="1"/>
+                                        <!-- Cucumber 3 -->
+                                        <rect x="163" y="55" width="11" height="31" rx="5.5" fill="#14532D" stroke="#86EFAC" stroke-width="1"/>
+                                        <!-- Cucumber 4 -->
+                                        <rect x="150" y="120" width="11" height="30" rx="5.5" fill="#15803D" stroke="#86EFAC" stroke-width="1"/>
+                                    </g>
+
+                                    <!-- Rich Soil & Cedar Planter Box -->
+                                    <ellipse cx="170" cy="170" rx="115" ry="9" fill="#3F2E21"/>
+                                    <rect x="48" y="168" width="244" height="38" rx="6" fill="#B45309"/>
+                                    <rect x="48" y="168" width="244" height="9" rx="3" fill="#92400E"/>
+                                    <line x1="54" y1="187" x2="286" y2="187" stroke="#78350F" stroke-width="1.5" opacity="0.6"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Story Caption & Garden Controls -->
+                        <div class="mt-5 pt-4 hairline-t space-y-3.5">
+                            <p id="gardenStory" class="text-xs sm:text-sm text-stone dark:text-slatemuted leading-relaxed">
+                                Spring in Ottawa starts with fresh basil, mint, and parsley sprigs tucked beside a young cucumber seedling at the base of the cedar trellis.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button id="waterGardenBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest dark:bg-emerald-500 text-white dark:text-obsidian font-mono text-xs font-semibold hover:opacity-90 transition-opacity">
+                                    <span>Water the Garden</span>
+                                </button>
+                                <button id="harvestBasketBtn" type="button" class="hidden items-center gap-2 px-4 py-2 rounded-full bg-amber-600 text-white font-mono text-xs font-semibold hover:bg-amber-700 transition-colors">
+                                    <span>Harvest Basket (+4)</span>
+                                </button>
+                                <button id="replantGardenBtn" type="button" class="hidden px-3.5 py-2 rounded-full bg-cream dark:bg-obsidian hairline font-mono text-xs text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">
+                                    Plant New Season
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD C (7 cols): SLIDING PASSPORT STAMP CAROUSEL (22 Destinations + Inline SVG Flags) -->
+                    <article class="reveal lg:col-span-7 p-6 sm:p-7 rounded-3xl editorial-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-forest dark:text-emerald-400">
+                                        Travel Log · 22 Stamps
+                                    </p>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-ink dark:text-offwhite mt-0.5">
+                                        Passport <span class="font-serif italic font-normal">Stamps</span>
+                                    </h3>
+                                </div>
+
+                                <!-- Prev / Next Controls + Counter -->
+                                <div class="flex items-center gap-2">
+                                    <span id="passportCounter" class="font-mono text-xs text-stone dark:text-slatemuted mr-1">
+                                        22 places
+                                    </span>
+                                    <button id="passportPrev" type="button" aria-label="Previous stamps" class="w-8 h-8 rounded-full bg-cream dark:bg-obsidian hairline flex items-center justify-center text-ink dark:text-offwhite hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+                                    <button id="passportNext" type="button" aria-label="Next stamps" class="w-8 h-8 rounded-full bg-cream dark:bg-obsidian hairline flex items-center justify-center text-ink dark:text-offwhite hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Region Filter Pills -->
+                            <div id="passportFilters" class="flex flex-wrap gap-1.5 mb-5">
+                                <button type="button" data-region="All" class="region-pill px-3 py-1 rounded-full font-mono text-xs font-semibold bg-ink text-paper dark:bg-offwhite dark:text-obsidian transition-colors">All (22)</button>
+                                <button type="button" data-region="Europe" class="region-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">Europe (8)</button>
+                                <button type="button" data-region="Asia" class="region-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">Asia (5)</button>
+                                <button type="button" data-region="Americas" class="region-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">Americas (8)</button>
+                                <button type="button" data-region="Africa" class="region-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">Africa (1)</button>
+                            </div>
+
+                            <!-- Horizontal Sliding Card Deck -->
+                            <div id="passportTrack" class="passport-track flex gap-4 overflow-x-auto pb-3 pt-1">
+                                <!-- 22 Stamp Cards Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Live Scroll Progress Bar -->
+                        <div class="mt-4 pt-4 hairline-t flex items-center gap-3">
+                            <span class="font-mono text-[11px] text-stone dark:text-slatemuted whitespace-nowrap">Drag or swipe deck</span>
+                            <div class="flex-1 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                                <div id="passportProgress" class="h-full bg-forest dark:bg-emerald-400 rounded-full transition-all duration-150" style="width: 18%;"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD D (5 cols): SOCCER TACTICAL PITCH -->
+                    <article class="reveal lg:col-span-5 p-6 sm:p-7 rounded-3xl editorial-card flex flex-col justify-between">
+                        <div>
+                            <div class="mb-4">
+                                <p class="font-mono text-[11px] uppercase tracking-wider text-forest dark:text-emerald-400">
+                                    Football · Matchday Tactics
+                                </p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-ink dark:text-offwhite mt-0.5">
+                                    Tactical <span class="font-serif italic font-normal">Pitch</span>
+                                </h3>
+                            </div>
+
+                            <!-- Formation Selector Pills using middle dots -->
+                            <div id="formationBtns" class="flex flex-wrap gap-1.5 mb-4">
+                                <button type="button" data-formation="433" class="form-pill px-3 py-1 rounded-full font-mono text-xs font-semibold bg-ink text-paper dark:bg-offwhite dark:text-obsidian transition-colors">
+                                    4·3·3 Attack
+                                </button>
+                                <button type="button" data-formation="4231" class="form-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">
+                                    4·2·3·1 Control
+                                </button>
+                                <button type="button" data-formation="352" class="form-pill px-3 py-1 rounded-full font-mono text-xs bg-cream dark:bg-obsidian hairline text-stone dark:text-slatemuted hover:text-ink dark:hover:text-offwhite transition-colors">
+                                    3·5·2 Press
+                                </button>
+                            </div>
+
+                            <!-- Minimalist SVG Soccer Pitch -->
+                            <div class="relative rounded-2xl bg-emerald-950/90 dark:bg-slate-950 hairline p-3 overflow-hidden shadow-inner">
+                                <svg id="soccerPitchSvg" class="w-full h-[215px]" viewBox="0 0 240 300" fill="none" aria-label="Interactive tactical soccer formation board">
+                                    <!-- Pitch Markings -->
+                                    <rect x="12" y="12" width="216" height="276" rx="8" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                                    <line x1="12" y1="150" x2="228" y2="150" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                                    <circle cx="120" cy="150" r="32" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                                    <circle cx="120" cy="150" r="2.5" fill="rgba(255,255,255,0.4)"/>
+                                    <!-- Top Penalty Box -->
+                                    <rect x="64" y="12" width="112" height="42" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                                    <!-- Bottom Penalty Box -->
+                                    <rect x="64" y="246" width="112" height="42" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+                                    <!-- Dynamic Player Nodes -->
+                                    <g id="soccerNodesLayer"></g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Selected Player Tactical Role Readout -->
+                        <div class="mt-4 pt-4 hairline-t flex items-center justify-between gap-2">
+                            <div>
+                                <p class="font-mono text-[10px] uppercase tracking-wider text-stone dark:text-slatemuted">Selected Role</p>
+                                <p id="tacticalRoleLabel" class="text-xs sm:text-sm font-semibold text-ink dark:text-offwhite mt-0.5">
+                                    False 9 · Drops between lines to link play
+                                </p>
+                            </div>
+                            <span class="font-mono text-[11px] text-forest dark:text-emerald-400 shrink-0">Tap node</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. CONTACT & FOOTER
+             ========================================================= -->
+        <section id="contact" class="py-20 sm:py-28 hairline-t">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="reveal p-8 sm:p-12 rounded-3xl editorial-card">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+                        <!-- Left Intro & Direct Links -->
+                        <div class="md:col-span-5 space-y-5">
+                            <p class="font-mono text-xs uppercase tracking-widest text-forest dark:text-emerald-400">
+                                Ottawa, Canada
+                            </p>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-offwhite">
+                                Let us <span class="font-serif italic font-normal">connect</span>
+                            </h2>
+                            <p class="text-sm text-stone dark:text-slatemuted leading-relaxed">
+                                Always glad to chat about iOS engineering, AI first browsers, cloud architecture, or a rapid game of chess.
+                            </p>
+
+                            <div class="pt-1 space-y-2.5">
+                                <button id="footerCopyEmailBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink dark:bg-offwhite text-paper dark:text-obsidian text-xs font-mono font-semibold hover:bg-forest dark:hover:bg-emerald-400 transition-colors">
+                                    One Click Copy Email
+                                </button>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <a href="https://www.linkedin.com/in/kanouche" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-cream dark:bg-obsidian hairline text-xs font-mono font-medium text-ink dark:text-offwhite hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                                        LinkedIn
+                                    </a>
+                                    <a href="https://github.com/kanouche" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-cream dark:bg-obsidian hairline text-xs font-mono font-medium text-ink dark:text-offwhite hover:border-forest dark:hover:border-emerald-400 transition-colors">
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Interactive Message Form -->
+                        <div class="md:col-span-7">
+                            <form id="contactForm" novalidate class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="cName" class="block font-mono text-[11px] uppercase tracking-wider text-stone dark:text-slatemuted mb-1.5">Name</label>
+                                        <input id="cName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-cream/70 dark:bg-obsidian hairline text-sm text-ink dark:text-offwhite focus:outline-none focus:border-forest dark:focus:border-emerald-400">
+                                    </div>
+                                    <div>
+                                        <label for="cEmail" class="block font-mono text-[11px] uppercase tracking-wider text-stone dark:text-slatemuted mb-1.5">Email</label>
+                                        <input id="cEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-cream/70 dark:bg-obsidian hairline text-sm text-ink dark:text-offwhite focus:outline-none focus:border-forest dark:focus:border-emerald-400">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="cMessage" class="block font-mono text-[11px] uppercase tracking-wider text-stone dark:text-slatemuted mb-1.5">Message</label>
+                                    <textarea id="cMessage" rows="3" required placeholder="Write a short note" class="w-full px-4 py-2.5 rounded-xl bg-cream/70 dark:bg-obsidian hairline text-sm text-ink dark:text-offwhite focus:outline-none focus:border-forest dark:focus:border-emerald-400 resize-none"></textarea>
+                                </div>
+                                <p id="contactError" class="hidden text-xs text-red-600 dark:text-red-400">
+                                    Please share your name, a valid email address, and a brief note.
+                                </p>
+                                <div id="contactSuccess" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-forest dark:text-emerald-300 font-medium">
+                                    Thank you for your note. Your email app should open with the message ready to send. If it does not, use the copy email button instead.
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-6 py-3 rounded-full bg-forest dark:bg-emerald-500 text-white dark:text-obsidian text-xs font-mono font-semibold hover:opacity-90 transition-opacity">
+                                        Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CLEAN FOOTER -->
+    <footer class="hairline-t py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-stone dark:text-slatemuted">
+            <p>© 2026 Ibrahim Kanouche · All rights reserved</p>
+            <p>Ottawa, Canada</p>
+        </div>
+    </footer>
+
+    <!-- ANIMATED TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-full bg-ink dark:bg-offwhite text-paper dark:text-obsidian text-xs font-mono shadow-lg flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 dark:bg-forest"></span>
+            <span id="toastMsg">Copied to clipboard</span>
         </div>
     </div>
-    <script type="text/javascript" src="scripts/bundle.js">
-    </script>
- 
-</body>
 
+    <!-- =========================================================
+         INTERACTIVE APPLICATION LOGIC
+         ========================================================= -->
+    <script src="scripts/main.js"></script>
+</body>
 </html>
