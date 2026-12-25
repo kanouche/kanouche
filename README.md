@@ -1,16 +1,69 @@
-# HTML 5 Responsive Coming Soon Under Construction Template
+# kanouche.com
 
-![mockup](https://github.com/nipanimaju/coming-soon/blob/master/mockup.jpg?raw=true "mockup")
+Personal website of Ibrahim Kanouche, Software Engineer at Google.
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?logo=paypal)](https://www.paypal.com/paypalme/nipanimaju)
+It is a static, single-page site with no build step, served from the repository
+root (the `CNAME` file points it at `kanouche.com`).
 
-* Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-* Edit the HTML and JS to fit your needs.
-* The JS file contains the target date, in first line (format "yyyy-mm-dd").
-* The HTML file contains all texts and social media account links.
-* You can add more icons at the ending of the page. For getting the icon codes, you may go [here](https://fontawesome.com/v5.15/icons?d=gallery&p=2). 
-* Plenty of comments included. ;)
+## Structure
 
+```
+.
+├── index.html                  # Page markup and content
+├── styles/
+│   └── main.css                # Custom styles (theme variables, components)
+├── scripts/
+│   ├── tailwind.config.js      # Tailwind theme (fonts, colors, dark mode)
+│   └── main.js                 # All interactive behavior
+├── img/
+│   └── Kanouche_headshot.jpeg  # Portrait used in the hero section
+└── CNAME                       # Custom domain
+```
 
-Buy me a coffee: [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?logo=paypal)](https://www.paypal.com/paypalme/nipanimaju)
+## Sections
+
+* **Hero**: introduction, portrait and live Ottawa clock.
+* **Google**: engineering role switcher.
+* **Ventures**: accordion of projects.
+* **Education**: University of Ottawa, with an English / French toggle.
+* **Beyond**: chess puzzle (mate in 2), backyard garden, passport stamp
+  carousel and soccer tactical pitch.
+* **Contact**: one click copy email, LinkedIn / GitHub links and a contact
+  form.
+
+The page also has a light / dark theme toggle (saved in `localStorage`), scroll
+reveal animations and a scroll spy in the navigation bar.
+
+## Dependencies
+
+Everything is loaded from a CDN, so there is nothing to install:
+
+* [Tailwind CSS](https://tailwindcss.com/) through `cdn.tailwindcss.com`.
+* [Google Fonts](https://fonts.google.com/): Instrument Serif, Plus Jakarta
+  Sans and JetBrains Mono.
+
+`scripts/tailwind.config.js` must be loaded right after the Tailwind CDN script
+and before the page body, as it is in `index.html`.
+
+## Running locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Editing
+
+* Text and layout: `index.html`.
+* Colors and fonts: `scripts/tailwind.config.js` and the CSS variables at the
+  top of `styles/main.css`.
+* Interactive widgets: `scripts/main.js`, organized in numbered sections.
+* Portrait: replace `img/Kanouche_headshot.jpeg`, keeping roughly a 4:5 ratio.
+
+## Known limitations
+
+* The contact form has no backend. It validates its fields, then opens the
+  visitor's email app with the message addressed to `contact@kanouche.com`.
